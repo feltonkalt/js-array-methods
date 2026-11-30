@@ -7,3 +7,44 @@ const workshops = [
 
 ];
 
+const categorySelect = document.getElementById('CategorySelect');
+
+const checkPlaces = document.getElementById('checkPlaces');
+
+const workshopsList = document.getElementById('WorkshopsList');
+
+renderWorkshops();
+
+function renderWorkshops() {
+    workshopsList.innerHTML = '';
+
+    workshops.forEach((workshop, index) => {
+
+        const item = document.createElement('div');
+        item.className = 'item';
+
+        const titleW = document.createElement('h2');
+        titleW.className = 'titleW';
+        titleW.textContent = workshop.title;
+
+        const categoryW = document.createElement('p');
+        categoryW.className = 'categoryW';
+        categoryW.textContent = workshop.category;
+
+        const placesW = document.createElement('p');
+        placesW.className = 'placesW';
+        placesW.textContent = workshop.places;
+
+        const descriptionW = document.createElement('p');
+        descriptionW.className = 'descriptionW';
+        descriptionW.textContent = workshop.description;
+
+        const showInfoBtn = document.createElement('button');
+        showInfoBtn.className = 'showInfoBtn';
+        showInfoBtn.textContent = 'Подробнее'
+
+        item.append(titleW, categoryW, placesW, showInfoBtn);
+        workshopsList.append(item);
+    });
+
+};
