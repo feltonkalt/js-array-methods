@@ -9,7 +9,7 @@ const workshops = [
 
 const categorySelect = document.getElementById('CategorySelect');
 
-const checkPlaces = document.getElementById('checkPlaces');
+const checkPlaces = document.getElementById('CheckPlaces');
 
 const workshopsList = document.getElementById('WorkshopsList');
 
@@ -24,10 +24,10 @@ function renderWorkshops() {
 
     workshops.filter((workshop, index) => {
         if (checkPlaces.checked) {
-            return workshop.places > 0;
+            return workshops[index].places > 0;
         }
         else{
-            return;
+            return workshop;
         }
     }).forEach((workshop, index) => {
 
@@ -54,9 +54,15 @@ function renderWorkshops() {
         showInfoBtn.className = 'showInfoBtn';
         showInfoBtn.textContent = 'Подробнее'
 
+        showInfoBtn.addEventListener('click', (index) =>{
+            return workshops.find(() =>{
+               item.append(descriptionW);
+            });
+        });
+
 
         item.append(titleW, categoryW, placesW, showInfoBtn);
         workshopsList.append(item);
-    });
+    })
 
 };
