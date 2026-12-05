@@ -17,9 +17,15 @@ const inputName = document.getElementById('InputName');
 
 const inputNameBtn = document.getElementById('InputNameBtn');
 
+const onlyName = document.getElementById('OnlyName');
+
 
 
 renderWorkshops();
+
+onlyName.addEventListener('change', () => {
+    renderWorkshops();
+})
 
 inputNameBtn.addEventListener('click', () => {
     renderWorkshops();
@@ -62,9 +68,9 @@ function renderWorkshops() {
             if (workshop.title !== inputNameV) {
                 return workshop.title == inputNameV;
             }
-            else {
-                return workshop;
-            }
+        }
+        else {
+            return workshop;
         }
     });
 
@@ -72,7 +78,8 @@ function renderWorkshops() {
         const p = document.createElement('p');
         p.textContent = "Не найдено.";
         workshopsList.append(p)
-    } else {
+    }
+    else {
         filteredWorkshops.forEach((workshop, index) => {
             const item = document.createElement('div');
             item.className = 'item';
@@ -103,8 +110,15 @@ function renderWorkshops() {
                 });
             });
 
+            if (onlyName.checked) {
+                filteredWorkshops = filteredWorkshops.map((workshop) => {
+                    item.append(titleW);
+                })
+            }
+            else{
+                item.append(titleW, categoryW, placesW, showInfoBtn);
+            }
 
-            item.append(titleW, categoryW, placesW, showInfoBtn);
             workshopsList.append(item);
 
         });
