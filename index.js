@@ -35,7 +35,12 @@ function renderWorkshops() {
         if (checkPlaces.checked) {
             return workshop.places > 0;
         }
-        
+        else {
+            return workshop;
+        }
+
+
+    }).filter((workshop, index) => {
         if (categorySelectV === 'Творчество') {
             return workshop.category === 'творчество';
         }
@@ -80,6 +85,6 @@ function renderWorkshops() {
 
         item.append(titleW, categoryW, placesW, showInfoBtn);
         workshopsList.append(item);
-    })
 
-};
+    });
+}
