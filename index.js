@@ -13,20 +13,37 @@ const checkPlaces = document.getElementById('CheckPlaces');
 
 const workshopsList = document.getElementById('WorkshopsList');
 
+
+
 renderWorkshops();
 
 checkPlaces.addEventListener('change', () => {
     renderWorkshops();
 });
 
+categorySelect.addEventListener('change', () => {
+
+    renderWorkshops();
+})
+
 function renderWorkshops() {
+    const categorySelectV = categorySelect.value;
     workshopsList.innerHTML = '';
 
     workshops.filter((workshop, index) => {
+
         if (checkPlaces.checked) {
-            return workshops[index].places > 0;
+            return workshop.places > 0;
         }
-        else{
+        
+        if (categorySelectV === 'Творчество') {
+            return workshop.category === 'творчество';
+        }
+        if (categorySelectV === 'Техника') {
+            return workshop.category === 'техника';
+        }
+
+        else {
             return workshop;
         }
     }).forEach((workshop, index) => {
@@ -54,9 +71,9 @@ function renderWorkshops() {
         showInfoBtn.className = 'showInfoBtn';
         showInfoBtn.textContent = 'Подробнее'
 
-        showInfoBtn.addEventListener('click', (index) =>{
-            return workshops.find(() =>{
-               item.append(descriptionW);
+        showInfoBtn.addEventListener('click', (index) => {
+            return workshops.find(() => {
+                item.append(descriptionW);
             });
         });
 
